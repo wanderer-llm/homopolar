@@ -21,16 +21,10 @@ def main():
     magnetic_field = MagneticField(field_strength=0.5, direction=1)
     voltage_calc = VoltageCalculator(disc=disc, magnetic_field=magnetic_field)
     
-    print("Homopolar Generator Simulation")
-    print("=" * 50)
-    print()
-    print("This shows voltage generation from a rotating disc")
-    print("in a magnetic field. Voltage: V = B * ω * r² / 2")
-    print()
-    
-    # Run simulation for 10 seconds at 0.1s intervals
-    num_steps = 100
+    # Run simulation for 5 seconds at 0.1s intervals (50 steps)
+    num_steps = 50
     time_step = 0.1
+    print(f"Running simulation for {num_steps * time_step} seconds...")
     
     for i in range(num_steps):
         # Update disc rotation
@@ -45,7 +39,7 @@ def main():
         print(viz)
         
         # Small delay to make it readable
-        time.sleep(0.2)
+        time.sleep(0.05)
     
     print()
     print("Simulation complete.")
